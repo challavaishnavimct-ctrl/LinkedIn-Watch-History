@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LinkedIn Watch History</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <div class="linkedin-logo">
+                in
+            </div>
+
+
+            <div class="search-box">
+
+                <span>🔍</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TOP NAVIGATION
+             ================================================= -->
+
+        <nav class="top-navigation">
+
+            <a
+                href="index.html"
+                class="nav-item active"
+                id="homeButton"
+            >
+                🏠
+                <span>Home</span>
+            </a>
+
+
+            <button
+                class="nav-item"
+                type="button"
+            >
+                👥
+                <span>My Network</span>
+            </button>
+
+
+            <button
+                class="nav-item"
+                type="button"
+            >
+                💼
+                <span>Jobs</span>
+            </button>
+
+
+            <button
+                class="nav-item"
+                type="button"
+            >
+                💬
+                <span>Messaging</span>
+            </button>
+
+
+            <button
+                class="nav-item"
+                type="button"
+            >
+                🔔
+                <span>Notifications</span>
+            </button>
+
+
+            <button
+                class="nav-item"
+                type="button"
+                id="profileButton"
+            >
+                👤
+                <span>Me</span>
+            </button>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN APPLICATION
+         ===================================================== -->
+
+    <main class="main-container">
+
+
+        <!-- =================================================
+             LEFT SIDEBAR
+             ================================================= -->
+
+        <aside class="left-sidebar">
+
+
+            <!-- PROFILE CARD -->
+
+            <section class="profile-card">
+
+                <div class="cover-image"></div>
+
+
+                <div class="profile-content">
+
+                    <img
+                        src="images/profile.jpeg"
+                        alt="Your profile"
+                        class="profile-image current-user-image"
+                    >
+
+
+                    <h2 class="current-user-name">
+                        Vaishnavi
+                    </h2>
+
+
+                    <p>
+                        B.Tech Computer Science Student
+                    </p>
+
+
+                    <p>
+                        India
+                    </p>
+
+                </div>
+
+
+                <!-- PROFILE STATISTICS -->
+
+                <div class="profile-stats">
+
+                    <div class="stat-row">
+
+                        <span>
+                            Profile views
+                        </span>
+
+                        <strong>
+                            128
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-row">
+
+                        <span>
+                            Post impressions
+                        </span>
+
+                        <strong id="postImpressionCount">
+                            542
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 WATCH HISTORY
+                 ================================================= -->
+
+            <section class="sidebar-card">
+
+                <a
+                    href="history.html"
+                    class="sidebar-link"
+                    id="watchHistoryButton"
+                >
+                    👁️ Watch History
+                </a>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 MY ITEMS
+                 ================================================= -->
+
+            <section class="sidebar-card">
+
+                <button
+                    class="sidebar-link"
+                    id="savedItemsButton"
+                    type="button"
+                >
+                    🔖 Saved Items
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    id="groupsButton"
+                    type="button"
+                >
+                    👥 Groups
+                </button>
+
+
+                <button
+                    class="sidebar-link"
+                    id="eventsButton"
+                    type="button"
+                >
+                    📅 Events
+                </button>
+
+            </section>
+
+        </aside>
+
+
+
+        <!-- =================================================
+             MAIN FEED
+             ================================================= -->
+
+        <section class="feed">
+
+
+            <!-- =================================================
+                 CREATE POST
+                 ================================================= -->
+
+            <section class="create-post-card">
+
+                <div class="create-post-row">
+
+
+                    <img
+                        src="images/profile.jpeg"
+                        alt="Your profile"
+                        class="create-post-avatar current-user-image"
+                    >
+
+
+                    <button
+                        class="create-post-input"
+                        id="createPostButton"
+                        type="button"
+                    >
+                        Start a post
+                    </button>
+
+                </div>
+
+
+                <!-- QUICK POST OPTIONS -->
+
+                <div class="create-post-options">
+
+                    <button
+                        class="quick-post-button"
+                        data-type="image"
+                        type="button"
+                    >
+                        🖼️ Photo
+                    </button>
+
+
+                    <button
+                        class="quick-post-button"
+                        data-type="video"
+                        type="button"
+                    >
+                        🎥 Video
+                    </button>
+
+
+                    <button
+                        class="quick-post-button"
+                        data-type="article"
+                        type="button"
+                    >
+                        📄 Article
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 FEED SORTING
+                 ================================================= -->
+
+            <div class="feed-sort">
+
+                <div class="sort-line"></div>
+
+
+                <button
+                    id="sortButton"
+                    type="button"
+                >
+                    Most relevant ▾
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 POSTS
+                 ================================================= -->
+
+            <section
+                id="postsContainer"
+                class="posts-container"
+            >
+
+                <!--
+                    Existing sample posts are kept here.
+
+                    Posts created by the current user are loaded
+                    from MySQL through app.js.
+                -->
+
+
+                <!-- =================================================
+                     POST 1
+                     ================================================= -->
+
+                <article
+                    class="post-card"
+                    data-post-id="1"
+                    data-post-type="text"
+                    data-sample-post="true"
+                >
+
+                    <div class="post-header">
+
+                        <img
+                            src="images/ananya.png"
+                            alt="Ananya Sharma"
+                            class="post-avatar"
+                        >
+
+
+                        <div class="post-author">
+
+                            <h3>
+                                Ananya Sharma
+                            </h3>
+
+
+                            <p>
+                                AI & Machine Learning Enthusiast
+                            </p>
+
+
+                            <span>
+                                2h • 🌐
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            class="post-menu"
+                            type="button"
+                        >
+                            •••
+                        </button>
+
+                    </div>
+
+
+                    <div class="post-content">
+
+                        <p>
+                            Artificial Intelligence is transforming
+                            the way we build software applications.
+                            Learning AI and Machine Learning today
+                            opens many opportunities for tomorrow.
+                        </p>
+
+                    </div>
+
+
+                    <div class="post-stats">
+
+                        <span>
+                            👍 128
+                        </span>
+
+
+                        <span>
+                            32 comments
+                        </span>
+
+                    </div>
+
+
+                    <div class="post-actions">
+
+                        <button
+                            class="post-action like-button"
+                            type="button"
+                        >
+                            👍
+                            <span>Like</span>
+                        </button>
+
+
+                        <button
+                            class="post-action comment-button"
+                            type="button"
+                        >
+                            💬
+                            <span>Comment</span>
+                        </button>
+
+
+                        <button
+                            class="post-action share-button"
+                            type="button"
+                        >
+                            ↗️
+                            <span>Share</span>
+                        </button>
+
+
+                        <button
+                            class="post-action save-button"
+                            type="button"
+                        >
+                            🔖
+                            <span>Save</span>
+                        </button>
+
+
+                        <button
+                            class="post-action open-post-button"
+                            type="button"
+                        >
+                            👁️
+                            <span>Open</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- =================================================
+                     POST 2
+                     ================================================= -->
+
+                <article
+                    class="post-card"
+                    data-post-id="2"
+                    data-post-type="image"
+                    data-sample-post="true"
+                >
+
+                    <div class="post-header">
+
+                        <img
+                            src="images/rahul.jpg"
+                            alt="Rahul Kumar"
+                            class="post-avatar"
+                        >
+
+
+                        <div class="post-author">
+
+                            <h3>
+                                Rahul Kumar
+                            </h3>
+
+
+                            <p>
+                                Software Developer
+                            </p>
+
+
+                            <span>
+                                4h • 🌐
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            class="post-menu"
+                            type="button"
+                        >
+                            •••
+                        </button>
+
+                    </div>
+
+
+                    <div class="post-content">
+
+                        <p>
+                            Just completed my latest web development
+                            project! Building projects is one of the
+                            best ways to improve programming skills.
+                        </p>
+
+
+                        <img
+                            src="images/post1.jpeg"
+                            alt="Rahul's project"
+                            class="post-image"
+                        >
+
+                    </div>
+
+
+                    <div class="post-stats">
+
+                        <span>
+                            👍 245
+                        </span>
+
+
+                        <span>
+                            47 comments
+                        </span>
+
+                    </div>
+
+
+                    <div class="post-actions">
+
+                        <button
+                            class="post-action like-button"
+                            type="button"
+                        >
+                            👍
+                            <span>Like</span>
+                        </button>
+
+
+                        <button
+                            class="post-action comment-button"
+                            type="button"
+                        >
+                            💬
+                            <span>Comment</span>
+                        </button>
+
+
+                        <button
+                            class="post-action share-button"
+                            type="button"
+                        >
+                            ↗️
+                            <span>Share</span>
+                        </button>
+
+
+                        <button
+                            class="post-action save-button"
+                            type="button"
+                        >
+                            🔖
+                            <span>Save</span>
+                        </button>
+
+
+                        <button
+                            class="post-action open-post-button"
+                            type="button"
+                        >
+                            👁️
+                            <span>Open</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- =================================================
+                     POST 3
+                     ================================================= -->
+
+                <article
+                    class="post-card"
+                    data-post-id="3"
+                    data-post-type="video"
+                    data-sample-post="true"
+                >
+
+                    <div class="post-header">
+
+                        <img
+                            src="images/priya.png"
+                            alt="Priya Reddy"
+                            class="post-avatar"
+                        >
+
+
+                        <div class="post-author">
+
+                            <h3>
+                                Priya Reddy
+                            </h3>
+
+
+                            <p>
+                                Data Science Student
+                            </p>
+
+
+                            <span>
+                                6h • 🌐
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            class="post-menu"
+                            type="button"
+                        >
+                            •••
+                        </button>
+
+                    </div>
+
+
+                    <div class="post-content">
+
+                        <p>
+                            Understanding Python fundamentals is
+                            the first step towards becoming a strong
+                            data professional.
+                        </p>
+
+
+                        <div class="video-container">
+
+                            <video
+                                class="post-video"
+                                controls
+                                preload="metadata"
+                            >
+
+                                <source
+                                    src="images/video.mp4"
+                                    type="video/mp4"
+                                >
+
+                                Your browser does not support video.
+
+                            </video>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="post-stats">
+
+                        <span>
+                            👍 312
+                        </span>
+
+
+                        <span>
+                            68 comments
+                        </span>
+
+                    </div>
+
+
+                    <div class="post-actions">
+
+                        <button
+                            class="post-action like-button"
+                            type="button"
+                        >
+                            👍
+                            <span>Like</span>
+                        </button>
+
+
+                        <button
+                            class="post-action comment-button"
+                            type="button"
+                        >
+                            💬
+                            <span>Comment</span>
+                        </button>
+
+
+                        <button
+                            class="post-action share-button"
+                            type="button"
+                        >
+                            ↗️
+                            <span>Share</span>
+                        </button>
+
+
+                        <button
+                            class="post-action save-button"
+                            type="button"
+                        >
+                            🔖
+                            <span>Save</span>
+                        </button>
+
+
+                        <button
+                            class="post-action open-post-button"
+                            type="button"
+                        >
+                            👁️
+                            <span>Open</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- =================================================
+                     POST 4
+                     ================================================= -->
+
+                <article
+                    class="post-card"
+                    data-post-id="4"
+                    data-post-type="article"
+                    data-sample-post="true"
+                >
+
+                    <div class="post-header">
+
+                        <img
+                            src="images/arjun.webp"
+                            alt="Arjun Mehta"
+                            class="post-avatar"
+                        >
+
+
+                        <div class="post-author">
+
+                            <h3>
+                                Arjun Mehta
+                            </h3>
+
+
+                            <p>
+                                Full Stack Developer
+                            </p>
+
+
+                            <span>
+                                8h • 🌐
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            class="post-menu"
+                            type="button"
+                        >
+                            •••
+                        </button>
+
+                    </div>
+
+
+                    <div class="post-content">
+
+                        <p>
+                            Explore how modern technologies are
+                            changing the way developers design
+                            and build web applications.
+                        </p>
+
+
+                        <div class="article-card">
+
+                            <img
+                                src="images/post2.png"
+                                alt="Web development article"
+                                class="article-image"
+                            >
+
+
+                            <div class="article-info">
+
+                                <strong>
+                                    The Future of Web Development
+                                </strong>
+
+
+                                <span>
+                                    Technology • 8 min read
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="post-stats">
+
+                        <span>
+                            👍 186
+                        </span>
+
+
+                        <span>
+                            29 comments
+                        </span>
+
+                    </div>
+
+
+                    <div class="post-actions">
+
+                        <button
+                            class="post-action like-button"
+                            type="button"
+                        >
+                            👍
+                            <span>Like</span>
+                        </button>
+
+
+                        <button
+                            class="post-action comment-button"
+                            type="button"
+                        >
+                            💬
+                            <span>Comment</span>
+                        </button>
+
+
+                        <button
+                            class="post-action share-button"
+                            type="button"
+                        >
+                            ↗️
+                            <span>Share</span>
+                        </button>
+
+
+                        <button
+                            class="post-action save-button"
+                            type="button"
+                        >
+                            🔖
+                            <span>Save</span>
+                        </button>
+
+
+                        <button
+                            class="post-action open-post-button"
+                            type="button"
+                        >
+                            👁️
+                            <span>Open</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+            </section>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RIGHT SIDEBAR
+             ================================================= -->
+
+        <aside class="right-sidebar">
+
+
+            <!-- LINKEDIN NEWS -->
+
+            <section class="news-card">
+
+                <div class="news-header">
+
+                    <h2>
+                        LinkedIn News
+                    </h2>
+
+                    <span>
+                        ⓘ
+                    </span>
+
+                </div>
+
+
+                <div class="news-item">
+
+                    <strong>
+                        Technology skills are in demand
+                    </strong>
+
+                    <span>
+                        2h ago
+                    </span>
+
+                </div>
+
+
+                <div class="news-item">
+
+                    <strong>
+                        AI continues to transform industries
+                    </strong>
+
+                    <span>
+                        4h ago
+                    </span>
+
+                </div>
+
+
+                <div class="news-item">
+
+                    <strong>
+                        Developers are learning new technologies
+                    </strong>
+
+                    <span>
+                        6h ago
+                    </span>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- PEOPLE YOU MAY KNOW -->
+
+            <section class="people-card">
+
+                <h2>
+                    People you may know
+                </h2>
+
+
+                <div class="person-item">
+
+                    <img
+                        src="images/ananya.png"
+                        alt="Ananya Sharma"
+                    >
+
+
+                    <div>
+
+                        <strong>
+                            Ananya Sharma
+                        </strong>
+
+
+                        <span>
+                            AI Enthusiast
+                        </span>
+
+
+                        <button
+                            class="connect-button"
+                            type="button"
+                        >
+                            Connect
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="person-item">
+
+                    <img
+                        src="images/rahul.jpg"
+                        alt="Rahul Kumar"
+                    >
+
+
+                    <div>
+
+                        <strong>
+                            Rahul Kumar
+                        </strong>
+
+
+                        <span>
+                            Software Developer
+                        </span>
+
+
+                        <button
+                            class="connect-button"
+                            type="button"
+                        >
+                            Connect
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         CREATE POST MODAL
+         ===================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="createPostModal"
+        hidden
+    >
+
+        <div class="modal">
+
+
+            <div class="modal-header">
+
+                <h2>
+                    Create a post
+                </h2>
+
+
+                <button
+                    id="closeCreatePost"
+                    type="button"
+                >
+                    ✕
+                </button>
+
+            </div>
+
+
+            <textarea
+                id="newPostContent"
+                placeholder="What do you want to talk about?"
+                rows="6"
+            ></textarea>
+
+
+            <div class="post-type-selector">
+
+                <button
+                    class="type-button active"
+                    data-type="text"
+                    type="button"
+                >
+                    📝 Text
+                </button>
+
+
+                <button
+                    class="type-button"
+                    data-type="image"
+                    type="button"
+                >
+                    🖼️ Image
+                </button>
+
+
+                <button
+                    class="type-button"
+                    data-type="video"
+                    type="button"
+                >
+                    🎥 Video
+                </button>
+
+
+                <button
+                    class="type-button"
+                    data-type="article"
+                    type="button"
+                >
+                    📄 Article
+                </button>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    id="cancelCreatePost"
+                    class="cancel-button"
+                    type="button"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    id="publishPost"
+                    class="publish-button"
+                    type="button"
+                >
+                    Post
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         POST DETAIL MODAL
+         ===================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="postDetailModal"
+        hidden
+    >
+
+        <div class="modal post-detail-modal">
+
+
+            <div class="modal-header">
+
+                <h2>
+                    Post
+                </h2>
+
+
+                <button
+                    id="closePostDetail"
+                    type="button"
+                >
+                    ✕
+                </button>
+
+            </div>
+
+
+            <div id="postDetailContent"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         WATCH HISTORY MODAL
+         ===================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="watchHistoryModal"
+        hidden
+    >
+
+        <div class="modal history-modal">
+
+
+            <div class="modal-header">
+
+                <h2>
+                    👁️ Watch History
+                </h2>
+
+
+                <button
+                    id="closeWatchHistory"
+                    type="button"
+                >
+                    ✕
+                </button>
+
+            </div>
+
+
+            <div
+                id="watchHistoryContent"
+                class="watch-history-content"
+            ></div>
+
+
+            <div class="history-footer">
+
+                <button
+                    id="clearHistoryButton"
+                    class="clear-history-button"
+                    type="button"
+                >
+                    Clear Watch History
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOAST
+         ===================================================== -->
+
+    <div
+        id="toastMessage"
+        class="toast-message"
+        aria-live="polite"
+    ></div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="js/app.js"></script>
+
+
+</body>
+
+</html>

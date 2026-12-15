@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Watch History | LinkedIn</title>
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <!-- History CSS -->
+    <link
+        rel="stylesheet"
+        href="css/history.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         TOP NAVIGATION
+    ====================================================== -->
+
+    <header class="top-navbar">
+
+        <div class="navbar-left">
+
+            <!-- LINKEDIN LOGO -->
+            <div class="linkedin-logo">
+                in
+            </div>
+
+            <!-- SEARCH -->
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="historySearch"
+                    placeholder="Search your history"
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             NAVIGATION
+        ================================================== -->
+
+        <nav class="navbar-menu">
+
+            <!-- HOME -->
+            <a
+                href="index.html"
+                class="nav-item"
+            >
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </a>
+
+
+            <!-- MY NETWORK -->
+            <a
+                href="#"
+                class="nav-item"
+                id="networkButton"
+            >
+                <span class="nav-icon">👥</span>
+                <span>My Network</span>
+            </a>
+
+
+            <!-- JOBS -->
+            <a
+                href="#"
+                class="nav-item"
+                id="jobsButton"
+            >
+                <span class="nav-icon">💼</span>
+                <span>Jobs</span>
+            </a>
+
+
+            <!-- MESSAGING -->
+            <a
+                href="#"
+                class="nav-item"
+                id="messagesButton"
+            >
+                <span class="nav-icon">💬</span>
+                <span>Messaging</span>
+            </a>
+
+
+            <!-- NOTIFICATIONS -->
+            <a
+                href="#"
+                class="nav-item"
+                id="notificationsButton"
+            >
+                <span class="nav-icon">🔔</span>
+                <span>Notifications</span>
+            </a>
+
+        </nav>
+
+
+        <!-- =================================================
+             PROFILE
+        ================================================== -->
+
+        <div class="navbar-profile">
+
+            <img
+                src="images/profile/profile.jpg"
+                alt="Profile"
+                class="navbar-profile-image"
+            >
+
+            <span>Me</span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="history-page">
+
+
+        <!-- =================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <section class="history-header">
+
+            <div class="history-title-section">
+
+                <div class="history-title-icon">
+                    👁️
+                </div>
+
+                <div>
+
+                    <h1>
+                        Watch History
+                    </h1>
+
+                    <p>
+                        Posts and content you've viewed
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLEAR HISTORY -->
+
+            <button
+                type="button"
+                id="clearHistoryButton"
+                class="clear-history-button"
+            >
+                Clear history
+            </button>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SEARCH
+        ================================================== -->
+
+        <section class="history-search-section">
+
+            <div class="history-search-box">
+
+                <span>🔍</span>
+
+                <input
+                    type="search"
+                    id="historyPageSearch"
+                    placeholder="Search watched posts, people, content..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FILTERS + SORT
+        ================================================== -->
+
+        <section class="history-controls">
+
+
+            <!-- FILTERS -->
+
+            <div class="history-filters">
+
+                <button
+                    type="button"
+                    class="history-filter active"
+                    data-filter="all"
+                >
+                    All
+                </button>
+
+
+                <button
+                    type="button"
+                    class="history-filter"
+                    data-filter="video"
+                >
+                    🎥 Videos
+                </button>
+
+
+                <button
+                    type="button"
+                    class="history-filter"
+                    data-filter="image"
+                >
+                    🖼️ Images
+                </button>
+
+
+                <button
+                    type="button"
+                    class="history-filter"
+                    data-filter="post"
+                >
+                    📝 Posts
+                </button>
+
+
+                <button
+                    type="button"
+                    class="history-filter"
+                    data-filter="article"
+                >
+                    📄 Articles
+                </button>
+
+
+                <button
+                    type="button"
+                    class="history-filter"
+                    data-filter="file"
+                >
+                    📁 Files
+                </button>
+
+            </div>
+
+
+            <!-- SORT -->
+
+            <div class="history-sort-container">
+
+                <label for="historySort">
+                    Sort by:
+                </label>
+
+                <select
+                    id="historySort"
+                    class="history-sort"
+                >
+
+                    <option value="latest">
+                        Latest First
+                    </option>
+
+                    <option value="oldest">
+                        Oldest First
+                    </option>
+
+                    <option value="videos">
+                        Videos
+                    </option>
+
+                    <option value="images">
+                        Images
+                    </option>
+
+                    <option value="posts">
+                        Posts
+                    </option>
+
+                    <option value="articles">
+                        Articles
+                    </option>
+
+                    <option value="files">
+                        Files
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RETENTION INFORMATION
+        ================================================== -->
+
+        <div class="retention-info">
+
+            <span class="retention-icon">
+                🗓️
+            </span>
+
+            <span>
+                Your Watch History is retained for
+                <strong>6 months</strong>.
+                Older records are automatically removed.
+            </span>
+
+        </div>
+
+
+
+        <!-- =================================================
+             HISTORY COUNT
+        ================================================== -->
+
+        <div class="history-results-header">
+
+            <h2>
+                Your activity
+            </h2>
+
+            <span
+                id="historyCount"
+                class="history-count"
+            >
+                0 items
+            </span>
+
+        </div>
+
+
+
+        <!-- =================================================
+             LOADING
+        ================================================== -->
+
+        <section
+            id="historyLoading"
+            class="history-loading"
+            hidden
+        >
+
+            <div class="loading-spinner"></div>
+
+            <p>
+                Loading your Watch History...
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             HISTORY LIST
+        ================================================== -->
+
+        <section
+            id="historyList"
+            class="history-list"
+        ></section>
+
+
+
+        <!-- =================================================
+             EMPTY HISTORY
+        ================================================== -->
+
+        <section
+            id="historyEmpty"
+            class="history-empty"
+            hidden
+        >
+
+            <div class="empty-history-icon">
+                👁️
+            </div>
+
+            <h2>
+                No Watch History
+            </h2>
+
+            <p>
+                Posts you open or watch for at least
+                5 seconds will appear here.
+            </p>
+
+            <a
+                href="index.html"
+                class="go-to-feed-button"
+            >
+                Go to Feed
+            </a>
+
+        </section>
+
+
+
+        <!-- =================================================
+             NO SEARCH RESULTS
+        ================================================== -->
+
+        <section
+            id="noSearchResults"
+            class="history-empty"
+            hidden
+        >
+
+            <div class="empty-history-icon">
+                🔍
+            </div>
+
+            <h2>
+                No results found
+            </h2>
+
+            <p>
+                Try searching for another post,
+                person, or content type.
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LOAD MORE
+        ================================================== -->
+
+        <div
+            id="loadMoreContainer"
+            class="load-more-container"
+            hidden
+        >
+
+            <button
+                type="button"
+                id="loadMoreButton"
+                class="load-more-button"
+            >
+                Load more
+            </button>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         CLEAR HISTORY MODAL
+    ====================================================== -->
+
+    <div
+        id="clearHistoryModal"
+        class="modal-overlay"
+        hidden
+    >
+
+        <div class="confirmation-modal">
+
+            <button
+                type="button"
+                id="closeClearHistoryModal"
+                class="modal-close-button"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+            <div class="confirmation-icon">
+                🗑️
+            </div>
+
+
+            <h2>
+                Clear Watch History?
+            </h2>
+
+
+            <p>
+                This will permanently remove your
+                Watch History from the database.
+            </p>
+
+
+            <div class="confirmation-actions">
+
+                <button
+                    type="button"
+                    id="cancelClearHistory"
+                    class="cancel-button"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    id="confirmClearHistory"
+                    class="confirm-delete-button"
+                >
+                    Clear History
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div
+        id="toastMessage"
+        class="toast-message"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="js/history.js"></script>
+
+</body>
+
+</html>
